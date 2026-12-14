@@ -1,12 +1,13 @@
 "use client";
 
 import { useState } from "react";
-
+import { useRouter } from "next/navigation";
 export default function Login() {
 
     const [email, setEmail] = useState("");
     const [password, setPassword] = useState("");
     const [loading, setLoading] = useState(false);
+    const router = useRouter();
 
     async function handleLogin() {
         try {
@@ -24,17 +25,16 @@ export default function Login() {
 
             const data = await response.json();
             if (response.ok) {
-                alert(data.message);
+                alert("redirecting to dashboard");
+                router.push(`/dashboard?email=${encodeURIComponent(email)}`);
             } else {
                 alert("Error: " + data.message);
             }
         } catch (error) {
             alert("something went wrong");
-        }finally{
+        } finally {
             setLoading(false);
         }
-
-
     }
     return (
         <main>
